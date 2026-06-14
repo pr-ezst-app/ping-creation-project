@@ -24,14 +24,11 @@ const RESULTS = [
   { title: 'Official source — latest updates', url: 'official.example.org', text: 'Primary documentation and announcements, ranked highest for trust and freshness by the Ping relevance engine.' },
 ];
 
-const IMAGES = [
-  'from-emerald-400/30 to-cyan-500/30',
-  'from-violet-400/30 to-fuchsia-500/30',
-  'from-sky-400/30 to-blue-600/30',
-  'from-amber-400/30 to-orange-500/30',
-  'from-rose-400/30 to-pink-500/30',
-  'from-teal-400/30 to-emerald-600/30',
-];
+const IMG_A = 'https://cdn.ezst.app/projects/2a4024b4-3c9c-4446-815c-ba44cbb44618/files/27dc4fcc-acfd-4660-811f-660bc9a4dfb0.jpg';
+const IMG_B = 'https://cdn.ezst.app/projects/2a4024b4-3c9c-4446-815c-ba44cbb44618/files/bcd46655-3216-4f33-84e0-d0f69903f76f.jpg';
+const IMG_C = 'https://cdn.ezst.app/projects/2a4024b4-3c9c-4446-815c-ba44cbb44618/files/1e483a89-7692-4987-b4a6-bc91c4f0fd5e.jpg';
+
+const IMAGES = [IMG_A, IMG_B, IMG_C, IMG_A, IMG_B, IMG_C];
 
 const PLACES = [
   { name: 'Bluestone Coffee', type: 'Café · Coffee', dist: '0.2 mi', rating: '4.8', icon: 'Coffee' },
@@ -64,7 +61,7 @@ const Index = () => {
 
   const runSearch = (q?: string) => {
     if (q) setQuery(q);
-    if ((q ?? query).trim()) setSearched(true);
+    setSearched(true);
   };
 
   return (
@@ -153,8 +150,10 @@ const Index = () => {
                 <div className="mt-6">
                   <h3 className="font-display font-semibold mb-3 flex items-center gap-2"><Icon name="Image" size={16} /> Images</h3>
                   <div className="flex gap-3 overflow-x-auto pb-2">
-                    {IMAGES.map((g, i) => (
-                      <div key={i} className={`shrink-0 w-40 h-28 rounded-2xl bg-gradient-to-br ${g} border border-border animate-fade-up`} style={{ animationDelay: `${i * 0.05}s`, opacity: 0 }} />
+                    {IMAGES.map((src, i) => (
+                      <div key={i} className="shrink-0 w-40 h-28 rounded-2xl overflow-hidden border border-border animate-fade-up hover-scale" style={{ animationDelay: `${i * 0.05}s`, opacity: 0 }}>
+                        <img src={src} alt="result" className="w-full h-full object-cover" />
+                      </div>
                     ))}
                   </div>
                 </div>
